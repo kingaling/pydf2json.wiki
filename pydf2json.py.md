@@ -38,9 +38,7 @@ def __map_object(self, pdf, omap, ref = None, offset = None, trace = False):
 obj_ref = '97 0' # Lets say we have our indirect reference stored in this variable. Lets go find it...
 
 obj_val = self.__map_object(pdf['Body'], omap, obj_ref, None, True) 
-# The 'offset' parameter in that function is going to be removed. I wound up not needing it.
-# The 'trace' parameter causes it to return actual values instead of just the index of where something is located.
-# I may make the trace=True the default action and then that can go away too.
+
 # obj_val now contains everything you ever wanted to know about object 97. Even if it appears more than once. :)
 ```
 
