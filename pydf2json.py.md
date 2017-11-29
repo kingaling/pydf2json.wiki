@@ -19,7 +19,7 @@ See the pydf.py code for an example of accessing the summary data.
 
 ### The Object Map
 The object map was an important evolution of the code. Consider this excerpt from the json struct:
-![image_1](https://github.com/xamiel/pydf2json/blob/master/wiki/images/indirect_object_list.png)
+![image_1](https://github.com/xamiel/images/blob/master/indirect_object_list.png)
 
 There's 411 indirect objects. If I'm looking at object 304 and I see that the rectangle for the URL im looking at is stored in object 97, how do I know which index holds object 97? Object numbers don't always appear in a PDF in numerical order. :) I would need to loop through every index and check to see if object 97 was there. For an inline analysis tool, that is highly inefficient. A better idea is go look at the object map and ask it which index holds object 97:
 ```python
