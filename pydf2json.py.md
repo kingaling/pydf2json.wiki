@@ -61,11 +61,11 @@ startxref
 41848
 %%EOF
 ```
-The file pointer was positioned at offset 2439346 when the error occurred, which is right in fron of the work startxref. However the error was cause by deobfuscating the named objects in the dictionary that immediately preced it. Observe... 
+The file pointer was positioned at offset 2439346 when the error occurred, which is right in front of the word startxref. However the error was caused by deobfuscating the named objects in the dictionary that immediately precede it. Observe... 
 
 /Siz#
 
-That is a specification violation. It must be /Size. The attacker probably meant to write /Siz#65. the #65 would have been converted to 'e' but alas... the attacker either typoed, or did this on purpose in a vain attempt to evade analysis. Here's another one:
+That is a specification violation. It must be /Size. The attacker probably meant to write /Siz#65. The #65 would have been converted to 'e' but alas... the attacker either typoed, or did this on purpose in a vain attempt to evade analysis. Here's another one:
 ```bash
 pydf.py testing123\9bcf05353f67d40387428c4e02ebce92707d0157c2e6aa39b68a1a7aaf5aca13
 
