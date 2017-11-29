@@ -18,7 +18,7 @@ The following command could conceivably be used on an object arriving via email:
 
 `pdf-parser.py -w -f 1ae4993a61466346cc9ad02f10fbf90f13779b432352f9c56454ad179b32192b`
 
-Run the output of that through some Yara, grep for strings you're concerned about, grep out hyperlinks and bounce them off your companies blacklist etc. That hash can be found on VT. It contains a windows launch command item with powershell. For the above file this is fine. There is basically nothing in that PDF except the malicious /OpenAction.
+Run the output of that through some Yara, grep for strings you're concerned about, grep out hyperlinks and bounce them off your company's blacklist etc. That hash can be found on VT. It contains a windows launch command item with powershell. For the above file this is fine. There is basically nothing in that PDF except the malicious /OpenAction.
 
 ### A Better Mousetrap
 What if I want to do more analysis that just analyze strings? This is where things get tricky. You have to know about a malicious string in the first place like in the event of a URL. You obviously can't classify a PDF as malicious just because it contains a hyperlink. But here is something I noticed during my many hours of analysis... Bad guys reuse PDFs. They can in fact get quite lazy. Example: 
