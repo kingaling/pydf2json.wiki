@@ -6,9 +6,9 @@ The most common malicious documents I see at work are PDF docs with phishing lin
 * Check hash of doc on VirusTotal
     * Not found? Upload for analysis.
         * Got positive hits? Why didn't my security appliance block this? Answer: your security appliance doesn't know everything VT knows. Sorry. Not all push button security is created equal.
-    * Not uploading for the sake of OpSec or got no hits? Time for a personal touch. Use PdfStreamDumper or Didier Stevens pdf-parser.py tool.
-        * PdfStreamDumper shows 3 green-colored objects off to the left. Yup, there's links in there. Record, block, continue while cursing that you now have to go see if there was any traffic to those malicious links because I bet the email was delivered to more then just the 1 user you're looking at.
-        * pdf-parser.py shows 5 links because 2 of them were inside a compressed object stream that PdfStreamDumper DID see however, didn't mark the object green because object streams already have a special color of blue. The analyst would have had to scroll through every object stream (but not too fast or they'll miss it) and look for any hyperlinks.
+* Not uploading for the sake of OpSec or got no hits? Time for a personal touch. Use PdfStreamDumper or Didier Stevens pdf-parser.py tool.
+    * PdfStreamDumper shows 3 green-colored objects off to the left. Yup, there's links in there. Record, block, continue while cursing that you now have to go see if there was any traffic to those malicious links because I bet the email was delivered to more then just the 1 user you're looking at.
+    * pdf-parser.py shows 5 links because 2 of them were inside a compressed object stream that PdfStreamDumper DID see however, didn't mark the object green because object streams already have a special color of blue. The analyst would have had to scroll through every object stream (but not too fast or they'll miss it) and look for any hyperlinks.
 
 ### Analyst Notes
 Personally, I like pdf-parser.py. My SIFT Workstation was using an antiquated version of it for the longest time and it was irritating how it was breaking apart hyperlinks at every forward slash (/). Do yourself a favor and keep it updated. But there are things about it which make it "not" a good candidate for inline analysis.
@@ -21,7 +21,7 @@ The following command could conceivably be used on an object arriving via email:
 That hash can be found on VT. It contains a windows launch command item with powershell. For the above file this is fine. There is basically nothing in that PDF except the malicious /OpenAction.
 
 ### A Better Mousetrap
-What if I want to do more analysis that just analyze strings? This where things get tricky. You have to know about a malicious string in the first place like in the event of a URL. You obviously can't classify a PDF as malicious just because it contains a hyperlink. But here is something I noticed during my many hours of analysis... Bad guys reuse PDFs. They can in fact get quite lazy. Example: 
+What if I want to do more analysis that just analyze strings? This is where things get tricky. You have to know about a malicious string in the first place like in the event of a URL. You obviously can't classify a PDF as malicious just because it contains a hyperlink. But here is something I noticed during my many hours of analysis... Bad guys reuse PDFs. They can in fact get quite lazy. Example: 
 
 A PDF rolls in with 4 hyperlinks in it. Only 1 is actually rendered to the user so what are the other 3 doing there? Answer: Nothing. They were being used during the attackers last campaign and rather than removing them, the attacker just updated the PDF with a new hyperlink, sometimes, placing the new one right over the top of the old one. If your security appliance has never seen any of those 4 hyperlinks before it will likely allow it to be delivered to the user. How about we do this.... (prepare yourself for outside-the-box thinking)
 
