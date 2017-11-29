@@ -17,5 +17,6 @@ GetPDF() returns a 3 tuple list of data:
 
 See the pydf.py code for an example of accessing the summary data.
 
-The object map was an important evolution of the code. Consider this... 
-![Indirect Objects](https://drive.google.com/file/d/1IScNJJQ1X4iSDojouoDfbktIUTXNElzG/view?usp=sharing)
+The object map was an important evolution of the code. Consider this...
+
+![Indirect Objects](https://drive.google.com/file/d/1IScNJJQ1X4iSDojouoDfbktIUTXNElzG/view)
