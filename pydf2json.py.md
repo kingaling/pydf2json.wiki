@@ -43,3 +43,56 @@ obj_val = self.__map_object(pdf['Body'], omap, obj_ref, None, True)
 ```
 
 The __map_object() function noted above is used exclusively internally by the pydf2json module but you could easily write your own to process the existing object map.
+
+### Error Control:
+I added an exception class call SpecViolation(). This will trigger when specification violations are detected and will cause pydf2json.py to immediately kick out this exception to the calling program. Example spec violation:
+```bash
+pydf.py testing123\0e3969c6906ac582dd27da9eec9ca8cab4c0caeb9257a6c489a2f0190323f128
+
+SpecViolation(deobfuscate() failed. (trailer: offset: 2439346))
+```
+In this case, the above file had obfuscated named objects and when the attempt was made to deobfuscate, an error occurred. In this case, the function name was reported and the offset within the file was returned. Heres that section of the PDF:
+```bash
+0000041392 00000 n
+0000041425 00000 n
+trailer
+<</Siz# 16/Root 1 0 R>>
+startxref
+41848
+%%EOF
+```
+The file pointer was positioned at offset 2439346 when the error occurred, which is right in fron of the work startxref. However the error was cause by deobfuscating the named objects in the dictionary that immediately preced it. Observe... 
+
+/Siz#
+
+That is a specification violation. It must be /Size. The attacker probably meant to write /Siz#65. the #65 would have been converted to 'e' but alas... the attacker either typoed, or did this on purpose in a vain attempt to evade analysis. Here's another one:
+```bash
+pydf.py testing123\9bcf05353f67d40387428c4e02ebce92707d0157c2e6aa39b68a1a7aaf5aca13
+
+SpecViolation(Required 'Catalog' entry missing. ())
+```
+This happened after the pdf structure was completed and pydf2json attempted to get the summary information. While tracing the /Root entry to its Catalog, the Catalog object was found to not contain the entry `/Type /Catalog`. That is a violation. The entry is required. Here's that section of PDF:
+```
+trailer
+
+<</ID
+  [<A727613D0A2990F28408A41DF0924160> <A727613D0A2990F28408A41DF0924160>]
+  /Info 1 0 R /Root 2 0 R /Size 412>>
+
+# The root object is located in object 2 0. Here it is:
+
+2 0 obj
+<</0 499 /1 500 /189 0 /2 595 /3 0 /36 3 0 R /5 /period /57 /n /61 -250
+  /8 /Page /89 0 /AcroForm /FontDescriptor /CharSet
+  <</ColorSpace <</CS0 4 0 R>> /ExtGState <</GS0 5 0 R>> /Font
+  <</T1_0 6 0 R /T1_1 7 0 R /T1_2 8 0 R /T1_3 9 0 R /T1_4 10 0 R /T1_5
+  11 0 R /T1_6 12 0 R /T1_7 13 0 R>>
+  /ProcSet [/PDF /Text]>>
+  /Dests 0 /Filter /FlateDecode /FontFamily (The Serif Extra Bold)
+  /FontFile2 14 0 R /Length 30646 /Names 15 0 R /Pages 16 0 R /Type
+  /Font /ViewerPreferences 17 0 R>>
+endobj
+
+# The /Type has been set to /Font. Per the specification this entry MUST be /Catalog. Shenanigans!
+```
+Legitimate PDF creation applications should not violate these things. So a violation indicates tampering. No further processing is needed. Don't deliver the doc to the end user please. Thanks :)
