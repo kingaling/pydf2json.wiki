@@ -30,4 +30,4 @@ Compare the /Rect area of all the hyperlinks to see if any of them overlap anoth
 Show me a tool that does that, or that can do that on the fly with no interaction. The /Rect data is not always stored in the same object as the hyperlink thanks to indirect referencing. When that is the case, the typical PDF analysis tool cannot associate a hyperlink with its corresponding rectangle. A better mousetrap needs to be built. This is just 1 example of why I wrote pydf2json but it IS the original reason. A PDF tool that can associate and relate all the spread out objects in a PDF would be awesome. Much more advanced analysis could be done, and done on the fly inside a security stack.
 
 ## The pydf2json.py module
-It's main function is to break a PDF down into a json-style dictionary so that all its little individual parts can be accessed for analysis at will.
+Hit it: [pdf2json.py](https://github.com/xamiel/pydf2json/wiki/pydf2json.py)
