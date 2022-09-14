@@ -34,4 +34,4 @@ As a final note on comparing my tool with other tools etc...
 I routinely use pdf-parser.py and PdfStreamDumper for deep analysis. pydf2json is NOT for deep analysis. It is for rapid inline triage/analysis of incoming PDF documents coming in via methods like email. The pydf.py console script that accompanies the code is also for making quick decisions about the PDF should an analysts wish to to do so via the command line. If you goal is to do deep analysis like, deobfuscating java script, pydf2json is not the droid you are looking for, although, pydf2json will probably be able to tell you that said java code exists.
 
 ## The pydf2json.py module
-Hit it: [pdf2json.py](https://github.com/xamiel/pydf2json/wiki/pydf2json.py)
+Hit it: [pdf2json.py](https://github.com/kingaling/pydf2json/wiki/pydf2json.py)
